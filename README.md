@@ -33,6 +33,8 @@ Each session is organized into:
 | **[Session 3](./Session_3)** | LangChain Integration & Agent Tools (v1) | [Northstar Triage Assistant v1](./Session_3/Task) | ✅ Completed |
 | **[Session 4](./Session_4)** | Tool Calling, Checkpoint Memory & Guardrails (v2) | [Northstar Triage Assistant v2](./Session_4/Task) | ✅ Completed |
 | **[Session 5](./Session_5)** | Retrieval-Augmented Generation (RAG) & Vector DB (v3) | [Northstar Triage Assistant v3](./Session_5/Task) | ✅ Completed |
+| **[Session 6](./session_6)** | Full LangGraph ReAct Loop & Cross-Thread Memory (v4) | [Northstar Triage Assistant v4](./session_6/Task) | ✅ Completed |
+| **[Session 7](./session_7)** | LangGraph Streaming — live token output (v5) | [Northstar Triage Assistant v5](./session_7/Task) | ✅ Completed |
 
 ---
 
@@ -46,8 +48,10 @@ flowchart LR
     S3["Session 3\n**v1 — LangChain**\ninit_chat_model\nAgent with 2 tools"]
     S4["Session 4\n**v2 — Tool Calling**\n5 tools + memory\nguardrails + HITL"]
     S5["Session 5\n**v3 — RAG & Vector DB**\n6 tools + Qdrant RAG\nDocling & Gemini Embed"]
+    S6["Session 6\n**v4 — Full LangGraph**\nCustom ReAct loop\nCross-thread store"]
+    S7["Session 7\n**v5 — Streaming**\nstream_mode=messages\nlive token output"]
 
-    S2 --> S3 --> S4 --> S5
+    S2 --> S3 --> S4 --> S5 --> S6 --> S7
 ```
 
 - **v0 (Session 2):** Pure Python + Google GenAI SDK. Enforces strict JSON categorization (`category`, `urgency`, `sentiment`, `need_human`, `summary`) and drafts empathetic replies with real-time token/cost accounting.
@@ -62,6 +66,16 @@ flowchart LR
   - **Document Intelligence & Ingestion:** Deep PDF parsing (Docling vs PyMuPDF4LLM) and `RecursiveCharacterTextSplitter`.
   - **Vector Database:** Qdrant Cloud vector collection with Google Gemini (`gemini-embedding-2`) dense vector representations.
   - **Observability:** LangSmith `@traceable` decorators for end-to-end retrieval tracing.
+- **v4 (Session 6):** Full custom LangGraph agent loop featuring:
+  - **Custom ReAct loop** built with `StateGraph` (no more `create_agent` black-box).
+  - **Cross-thread memory** — user preferences (name, plan, past issues) persist across sessions via `InMemoryStore`.
+  - **Policy Guard node** — adversarial prompt detection as a dedicated graph node.
+  - **Full LangSmith tracing** on every node execution.
+- **v5 (Session 7):** Real-time streaming output featuring:
+  - **`stream_mode="messages"`** — LLM tokens streamed live token-by-token.
+  - **`stream_mode="updates"`** — per-node state diffs printed as each node completes.
+  - **`stream_mode="values"`** — full state snapshots for debugging and progress display.
+  - **Multi-mode streaming** — combine modes to get both tokens and node activity at once.
 
 ---
 
@@ -108,6 +122,24 @@ Grow-With-Data-Training/
         ├── prompt.yml
         ├── session5taskcode.ipynb
         └── session5ipynbtask.ipynb
+└── session_6/
+    ├── What_I_Learnt/
+    │   ├── README.md
+    │   └── session6.ipynb
+    └── Task/
+        ├── README.md
+        ├── prompt.yml
+        └── session6taskcode.ipynb
+└── session_7/
+    ├── What_I_Learnt/
+    │   ├── README.md
+    │   ├── session7.ipynb
+    │   ├── checkandstore.py
+    │   └── a.py
+    └── Task/
+        ├── README.md
+        ├── prompt.yml
+        └── session7taskcode.ipynb
 ```
 
 ---
