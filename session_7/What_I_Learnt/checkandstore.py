@@ -1,32 +1,49 @@
-import operator
-from typing import Annotated
-from typing_extensions import TypedDict
-from langgraph.graph import StateGraph, START, END
-
-from langgraph.checkpoint.memory import MemorySaver
-from langgraph.store.memory import MemoryStore
-
-
-class state(TypedDict):
-    newhobby:str
-    
-def hobby(state:state):
-    l=len(state['message'])
-    msg=f"Number of messeges {l}"
-    return {"message":[msg]}
-
-memory=MemorySaver()
-builder=StateGraph(state)
-
-builder.add_node("message",message)
-
-builder.add_edge(START, "message")
-builder.add_edge("message", END)
-
-
-
-graph=builder.compile(checkpointer=memory)
-cabhi={"configurable":{"thread_id":"a"}}
-print(graph.invoke({"message":["hello","hi","hello"]},config=cabhi))
-cabhi={"configurable":{"thread_id":"a"}}
-print(graph.invoke({"message":["hello","hi","hello"]},config=cabhi))
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "c58a092e",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "{'message': ['hello', 'hi', 'hello', 'Number of messeges 3']}\n"
+     ]
+    }
+   ],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "742dbd6e",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": ".venv",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.15.0"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

@@ -35,3 +35,4 @@ Session 6 → Custom LangGraph agent + cross-thread memory  ← HERE
 2. Select the `.venv` kernel in Jupyter.
 3. Run all cells in `session6taskcode.ipynb`.
 4. Check LangSmith under the `ollama` project to see the traces.
+
