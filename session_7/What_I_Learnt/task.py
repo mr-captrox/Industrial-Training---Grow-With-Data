@@ -52,7 +52,7 @@ def assignment_helper(state:TicketState):
 def manual_review(state:TicketState):
     return {'routing_decision':'manual review required'}
 
-def should_assign(state:TicketState)->bool:
+def should_assign(state:TicketState):
     if state["confidence"]>0.5 and state['urgency_level'] in ["High","Medium"]:
         return "Assign"
     else:

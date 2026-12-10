@@ -49,5 +49,6 @@ so you don't have to manage the list yourself.
 ## Practice files
 
 - [`session7.ipynb`](./session7.ipynb) — All streaming modes + ticket triage practice graph
-- [`checkandstore.py`](./checkandstore.py) — Ticket triage graph (TicketState, conditional routing)
+- [`checkandstore.ipynb`](./checkandstore.ipynb) — Notebook practice file
+- [`task.py`](./task.py) — Ticket triage graph (TicketState, conditional routing)
 - [`a.py`](./a.py) — Simple CustomerState graph with intent classification

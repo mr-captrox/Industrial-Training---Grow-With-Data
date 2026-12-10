@@ -12,12 +12,12 @@ Each session is organized into:
 
 ## 🛠️ Tech Stack & Ecosystem
 
-- **Languages:** Python 3.10+
+- **Languages:** Python 3.11+
 - **Agent Orchestration & Memory:** LangChain, LangGraph (`InMemorySaver`)
 - **Validation & Schemas:** Pydantic v2
 - **Configuration & Prompts:** PyYAML
 - **AI Models & Inference:**
-  - Google Gemini API (`gemini-3.1-flash-lite`) via `google-genai` / `langchain-google-genai`
+  - Google Gemini API (`gemini-2.5-flash`) via `google-genai` / `langchain-google-genai`
   - Local LLMs via Ollama (`llama3.2:3b`)
 - **Observability & Tracing:** LangSmith
 - **Development Environment:** Jupyter Notebooks
@@ -134,7 +134,7 @@ Grow-With-Data-Training/
     ├── What_I_Learnt/
     │   ├── README.md
     │   ├── session7.ipynb
-    │   ├── checkandstore.py
+    │   ├── checkandstore.ipynb
     │   └── a.py
     └── Task/
         ├── README.md
@@ -160,7 +160,7 @@ Grow-With-Data-Training/
 
 3. **Install dependencies:**
    ```bash
-   pip install pydantic pyyaml python-dotenv langchain langgraph langchain-google-genai google-genai langchain-ollama
+   pip install -r requirements.txt
    ```
 
 4. **Configure environment variables:**
